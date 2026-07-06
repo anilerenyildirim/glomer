@@ -68,7 +68,7 @@ export function Projeler() {
                   "rounded-md border px-4 py-2 text-sm font-medium transition-colors",
                   active === f.value
                     ? "border-emerald bg-emerald text-white"
-                    : "border-hairline text-secondary hover:border-emerald hover:text-emerald",
+                    : "border-hairline text-secondary-ink hover:border-emerald hover:text-emerald",
                 )}
               >
                 {f.label}
@@ -154,7 +154,7 @@ function ProjectCard({
           <h3 className="font-serif text-xl font-semibold text-ink">
             {displayTitle(project)}
           </h3>
-          <p className="mt-1 text-sm text-secondary">{project.location}</p>
+          <p className="mt-1 text-sm text-secondary-ink">{project.location}</p>
         </div>
         <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
           {CATEGORY_LABEL[project.category]}

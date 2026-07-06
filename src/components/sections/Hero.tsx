@@ -20,10 +20,8 @@ export function Hero() {
         aria-hidden
         className="absolute inset-0 -z-10 opacity-40"
       >
-        {/* TODO(next): Three.js hero canvas here; low-cost variant on mobile. */}
-        <div className="grid h-full w-full place-items-center bg-[#0d1512] font-mono text-xs text-on-dark-muted">
-          /public/images/hero.jpg · 16:9 · (arka plan / WebGL yuvası)
-        </div>
+        {/* TODO(next): Three.js hero canvas / aurora here; low-cost on mobile. */}
+        <div className="h-full w-full bg-[#0d1512]" />
       </div>
       {/* Legibility scrim over the media. */}
       <div

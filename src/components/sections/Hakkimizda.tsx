@@ -30,7 +30,7 @@ export function Hakkimizda() {
               Köklü bir grup, çağdaş bir vizyon
             </h2>
             {/* TODO(next): replace with finalized about copy. */}
-            <p className="mt-6 text-lg leading-relaxed text-secondary">
+            <p className="mt-6 text-lg leading-relaxed text-secondary-ink">
               [Hakkımızda metni sonraki adımda eklenecek — grubun geçmişi, ana
               faaliyet alanları (inşaat ve yenilenebilir enerji) ve değerleri.]
             </p>
@@ -43,7 +43,7 @@ export function Hakkimizda() {
                     <dt className="font-serif text-4xl font-semibold text-emerald">
                       {s.value}
                     </dt>
-                    <dd className="mt-1 text-sm text-secondary">{s.label}</dd>
+                    <dd className="mt-1 text-sm text-secondary-ink">{s.label}</dd>
                   </div>
                 </Reveal>
               ))}

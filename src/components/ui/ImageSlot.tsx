@@ -12,7 +12,7 @@ type ImageSlotProps = {
 };
 
 const TONES: Record<NonNullable<ImageSlotProps["tone"]>, string> = {
-  light: "bg-[#e9ede9] text-secondary border-hairline",
+  light: "bg-[#e9ede9] text-secondary-ink border-hairline",
   dark: "bg-[#141a18] text-on-dark-muted border-hairline-dark",
   emerald: "bg-emerald-tint text-emerald border-emerald/20",
 };

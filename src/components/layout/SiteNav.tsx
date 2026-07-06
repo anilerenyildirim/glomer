@@ -123,7 +123,7 @@ export function SiteNav() {
                   link={link}
                   className={cn(
                     "text-sm transition-colors hover:text-emerald-bright",
-                    solid ? "text-secondary" : "text-on-dark-muted",
+                    solid ? "text-secondary-ink" : "text-on-dark-muted",
                     // The route link (Kurumsal) reads as the primary accent.
                     isRoute && "font-medium text-emerald-bright hover:opacity-80",
                   )}

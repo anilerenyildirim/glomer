@@ -73,7 +73,7 @@ export function Iletisim() {
           <h2 className="mt-4 text-4xl font-semibold text-ink sm:text-5xl">
             Bize ulaşın
           </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-secondary">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-secondary-ink">
             Projeleriniz ve iş birliği talepleriniz için bizimle iletişime
             geçebilirsiniz.
           </p>
@@ -81,14 +81,14 @@ export function Iletisim() {
           <dl className="mt-10 space-y-6 text-sm">
             <div>
               <dt className="font-semibold text-ink">Adres</dt>
-              <dd className="mt-1 text-secondary">{SITE.address}</dd>
+              <dd className="mt-1 text-secondary-ink">{SITE.address}</dd>
             </div>
             <div>
               <dt className="font-semibold text-ink">Telefon</dt>
               <dd className="mt-1">
                 <a
                   href={SITE.phoneHref}
-                  className="text-secondary transition-colors hover:text-emerald"
+                  className="text-secondary-ink transition-colors hover:text-emerald"
                 >
                   {SITE.phone}
                 </a>
@@ -99,7 +99,7 @@ export function Iletisim() {
               <dd className="mt-1">
                 <a
                   href={SITE.faxHref}
-                  className="text-secondary transition-colors hover:text-emerald"
+                  className="text-secondary-ink transition-colors hover:text-emerald"
                 >
                   {SITE.fax}
                 </a>
@@ -110,7 +110,7 @@ export function Iletisim() {
               <dd className="mt-1">
                 <a
                   href={SITE.emailHref}
-                  className="text-secondary transition-colors hover:text-emerald"
+                  className="text-secondary-ink transition-colors hover:text-emerald"
                 >
                   {SITE.email}
                 </a>
@@ -152,7 +152,7 @@ export function Iletisim() {
                 name="message"
                 rows={5}
                 required
-                className="w-full resize-y rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-secondary/60 focus:border-emerald"
+                className="w-full resize-y rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-secondary-ink/60 focus:border-emerald"
                 placeholder="Mesajınızı yazın…"
               />
             </div>
@@ -205,7 +205,7 @@ function Field({
         type={type}
         required
         autoComplete={autoComplete}
-        className="h-11 w-full rounded-md border border-hairline bg-surface px-3 text-sm text-ink outline-none transition-colors placeholder:text-secondary/60 focus:border-emerald"
+        className="h-11 w-full rounded-md border border-hairline bg-surface px-3 text-sm text-ink outline-none transition-colors placeholder:text-secondary-ink/60 focus:border-emerald"
       />
     </div>
   );

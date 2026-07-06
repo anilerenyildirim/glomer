@@ -65,7 +65,7 @@ export function Sirketler() {
             {SECTORS.map((s) => (
               <li
                 key={s}
-                className="rounded-full border border-hairline bg-surface px-3 py-1 text-xs font-medium text-secondary"
+                className="rounded-full border border-hairline bg-surface px-3 py-1 text-xs font-medium text-secondary-ink"
               >
                 {s}
               </li>
@@ -87,7 +87,7 @@ export function Sirketler() {
                   </span>
                 </div>
                 {/* TODO(next): one-line "what this company does" summary. */}
-                <p className="mt-4 text-sm leading-relaxed text-secondary">
+                <p className="mt-4 text-sm leading-relaxed text-secondary-ink">
                   [Şirket açıklaması sonraki adımda eklenecek.]
                 </p>
               </article>

@@ -27,7 +27,7 @@ export default function KurumsalPage() {
           <h1 className="mt-4 text-4xl font-semibold text-ink sm:text-5xl">
             Yasal Bilgilendirmeler
           </h1>
-          <p className="mt-4 text-secondary">
+          <p className="mt-4 text-secondary-ink">
             Kişisel verilerin korunmasına ilişkin metinler. (KVKK)
           </p>
         </header>
@@ -39,7 +39,7 @@ export default function KurumsalPage() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-block rounded-full border border-hairline bg-surface px-4 py-2 text-sm font-medium text-secondary transition-colors hover:border-emerald hover:text-emerald"
+                  className="inline-block rounded-full border border-hairline bg-surface px-4 py-2 text-sm font-medium text-secondary-ink transition-colors hover:border-emerald hover:text-emerald"
                 >
                   {s.title}
                 </a>
@@ -56,7 +56,7 @@ export default function KurumsalPage() {
                 {s.title}
               </h2>
               {/* TODO(next): replace Lorem with the real legal text. */}
-              <div className="mt-4 max-w-3xl space-y-4 text-secondary">
+              <div className="mt-4 max-w-3xl space-y-4 text-secondary-ink">
                 <p>{LOREM}</p>
                 <p>{LOREM}</p>
               </div>

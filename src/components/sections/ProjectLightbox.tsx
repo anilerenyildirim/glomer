@@ -171,7 +171,7 @@ export function ProjectLightbox({
           aria-modal="true"
           aria-label={displayTitle}
           tabIndex={-1}
-          className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-surface shadow-2xl outline-none lg:grid lg:grid-cols-[1.6fr_1fr]"
+          className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-surface shadow-2xl outline-none lg:grid lg:h-[80vh] lg:grid-cols-[1.7fr_1fr]"
           initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
           animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
           exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
@@ -279,17 +279,17 @@ export function ProjectLightbox({
             <h3 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
               {displayTitle}
             </h3>
-            <p className="text-sm text-secondary">{project.location}</p>
-            <p className="text-base leading-relaxed text-secondary">
+            <p className="text-sm text-secondary-ink">{project.location}</p>
+            <p className="text-base leading-relaxed text-secondary-ink">
               {isTodo(project.description) ? (
-                <span className="italic text-secondary/70">
+                <span className="italic text-secondary-ink/70">
                   Açıklama yakında eklenecek.
                 </span>
               ) : (
                 project.description
               )}
             </p>
-            <p className="mt-auto pt-4 text-xs text-secondary/60">
+            <p className="mt-auto pt-4 text-xs text-secondary-ink/60">
               {index + 1} / {count} görsel
             </p>
           </div>
