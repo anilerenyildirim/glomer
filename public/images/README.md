@@ -1,16 +1,21 @@
-# Görsel yuvaları (image slots)
+# public/images
 
-Gerçek görseller sonraki adımda gelecek. Her yuva, ImageSlot bileşeni ile
-ekranda dosya adı + oran etiketiyle gösteriliyor. Beklenen dosyalar:
+## Projeler (#projeler) — GERÇEK varlıklar (Prompt #2'de bağlandı)
 
-| Dosya                                   | Oran  | Nerede                         |
-| --------------------------------------- | ----- | ------------------------------ |
-| `hero.jpg`                              | 16:9  | #hero arka plan (WebGL yuvası) |
-| `about.jpg`                             | 4:3   | #hakkimizda görseli            |
-| `project-universite-dasoguz.jpg`        | 4:3   | Tarım Üniversitesi (Daşoğuz)   |
-| `project-otel-awaza.jpg`                | 4:3   | Gemi Temalı Otel (Awaza)       |
-| `project-konut.jpg`                     | 4:3   | Konut Sitesi Projeleri         |
-| `project-ges-turk.jpg`                  | 4:3   | GES Türk (Kahramanmaraş)       |
-| `project-ges-darende.jpg`               | 4:3   | GES Darende (Malatya)          |
+Proje fotoğrafları `lib/site.ts` → `PROJECTS` içinde gruplanmış durumda.
+Dosyalar `.png` uzantılı ama içerik JPEG (tarayıcı sorunsuz açar). Gruplama
+ortak ön-eke göre; kapak = grubun `-1` görseli, kalanlar popup slider'ına girer.
 
-> Not: dosya adları `ImageSlot` etiketleriyle birebir eşleşmeli.
+Şirket logoları `lib/site.ts` → `companyLogos` map'inde AYRI tutulur
+(ekol, 3cenerji, fatGES, ariGES, sinGES, nezGES, cemGES, cenGES, cerGES,
++ derinyapienerji[belirsiz]). #sirketler bunları sonraki adımda kullanacak.
+**Eksik:** `denizyatirim` logosu henüz yok.
+
+## Diğer bölümler için bekleyen slot'lar (ImageSlot yer tutucuları)
+
+Bunlar hâlâ placeholder; ilgili prompt'larda gerçek görsel gelecek:
+
+| Dosya         | Oran | Nerede                          |
+| ------------- | ---- | ------------------------------- |
+| `hero.jpg`    | 16:9 | #hero arka plan (WebGL yuvası)  |
+| `about.jpg`   | 4:3  | #hakkimizda görseli             |

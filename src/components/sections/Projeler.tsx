@@ -1,75 +1,39 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useState } from "react";
 
-import { ImageSlot } from "@/components/ui/ImageSlot";
-import { SECTION_IDS } from "@/lib/site";
+import { ProjectLightbox } from "@/components/sections/ProjectLightbox";
+import {
+  PROJECTS,
+  SECTION_IDS,
+  type Project,
+  type ProjectCategory,
+} from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/**
- * #projeler — filterable project gallery (Tümü / İnşaat / Enerji).
- *
- * SKELETON. The filter interaction is real; the entries use known-true
- * project names + image slots. Final imagery and the full list arrive later.
- */
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-type Category = "insaat" | "enerji";
-
-type Project = {
-  title: string;
-  location: string;
-  category: Category;
-  /** Target image path + ratio (placeholder slot for now). */
-  image: string;
-};
-
-// Known example projects from the brief. TODO(next): confirm full list + art.
-const PROJECTS: Project[] = [
-  {
-    title: "Tarım Üniversitesi ve Kampüsü",
-    location: "Daşoğuz, Türkmenistan",
-    category: "insaat",
-    image: "/images/project-universite-dasoguz.jpg",
-  },
-  {
-    title: "5 Yıldızlı Gemi Temalı Otel",
-    location: "Awaza, Türkmenistan",
-    category: "insaat",
-    image: "/images/project-otel-awaza.jpg",
-  },
-  {
-    title: "Konut Sitesi Projeleri",
-    location: "Türkmenistan",
-    category: "insaat",
-    image: "/images/project-konut.jpg",
-  },
-  {
-    title: "GES Türk",
-    location: "Kahramanmaraş, Türkiye",
-    category: "enerji",
-    image: "/images/project-ges-turk.jpg",
-  },
-  {
-    title: "GES Darende",
-    location: "Malatya, Türkiye",
-    category: "enerji",
-    image: "/images/project-ges-darende.jpg",
-  },
-];
-
-const FILTERS: { value: "all" | Category; label: string }[] = [
+const FILTERS: { value: "all" | ProjectCategory; label: string }[] = [
   { value: "all", label: "Tümü" },
   { value: "insaat", label: "İnşaat" },
   { value: "enerji", label: "Enerji" },
 ];
 
-const CATEGORY_LABEL: Record<Category, string> = {
+const CATEGORY_LABEL: Record<ProjectCategory, string> = {
   insaat: "İnşaat",
   enerji: "Enerji",
 };
 
+function displayTitle(p: Project) {
+  return p.title.startsWith("TODO_") ? "İsimlendirilecek proje" : p.title;
+}
+
 export function Projeler() {
-  const [active, setActive] = useState<"all" | Category>("all");
+  const [active, setActive] = useState<"all" | ProjectCategory>("all");
+  const [selected, setSelected] = useState<Project | null>(null);
+
   const visible =
     active === "all"
       ? PROJECTS
@@ -113,26 +77,89 @@ export function Projeler() {
           </div>
         </div>
 
-        {/* Gallery grid */}
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((p) => (
-            <li key={p.title} className="group flex flex-col">
-              <ImageSlot src={p.image} ratio="4 / 3" tone="light" />
-              <div className="mt-4 flex items-start justify-between gap-3">
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-ink">
-                    {p.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-secondary">{p.location}</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-                  {CATEGORY_LABEL[p.category]}
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {/* Gallery grid — layout-animated on filter change */}
+        <motion.ul
+          layout
+          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <AnimatePresence mode="popLayout">
+            {visible.map((p, i) => (
+              <motion.li
+                key={p.id}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  layout: { duration: 0.4, ease: EASE },
+                  duration: 0.5,
+                  ease: EASE,
+                  delay: Math.min(i, 8) * 0.07,
+                }}
+              >
+                <ProjectCard project={p} onOpen={() => setSelected(p)} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </motion.ul>
       </div>
+
+      {selected && (
+        <ProjectLightbox
+          project={selected}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </section>
+  );
+}
+
+function ProjectCard({
+  project,
+  onOpen,
+}: {
+  project: Project;
+  onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group block w-full text-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+    >
+      {/* Cover */}
+      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg border border-hairline shadow-sm">
+        <Image
+          src={project.cover}
+          alt={displayTitle(project)}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+        />
+        {/* Hover overlay */}
+        <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="flex items-center justify-between gap-2">
+            <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+              {CATEGORY_LABEL[project.category]}
+            </span>
+            <span className="text-sm font-medium text-white">Detay →</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Caption */}
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <div>
+          <h3 className="font-serif text-xl font-semibold text-ink">
+            {displayTitle(project)}
+          </h3>
+          <p className="mt-1 text-sm text-secondary">{project.location}</p>
+        </div>
+        <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
+          {CATEGORY_LABEL[project.category]}
+        </span>
+      </div>
+    </button>
   );
 }

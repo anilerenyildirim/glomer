@@ -61,3 +61,275 @@ export const NAV_LINKS: NavLink[] = [
 export function sectionHref(sectionId: keyof typeof SECTION_IDS): string {
   return `/#${SECTION_IDS[sectionId]}`;
 }
+
+/* ============================================================
+   Projects (#projeler)
+   Built from the real assets in public/images/. Titles matched to
+   the known project pool; where a filename didn't give a clear
+   signal, title is "TODO_TITLE" (NOT invented). Descriptions are
+   "TODO_DESCRIPTION" placeholders for Cali to fill.
+
+   Note: image files carry a .png extension but are JPEG bytes —
+   harmless (browsers sniff content).
+   ============================================================ */
+
+export type ProjectCategory = "insaat" | "enerji";
+
+export type Project = {
+  id: string;
+  title: string; // "TODO_TITLE" when the source filename was ambiguous
+  category: ProjectCategory;
+  location: string;
+  description: string; // "TODO_DESCRIPTION" placeholder for now
+  cover: string; // grid cover — first image of the group
+  images: string[]; // full slider set, natural order
+};
+
+export const PROJECTS: Project[] = [
+  {
+    id: "ges-turk",
+    title: "GES Türk",
+    category: "enerji",
+    location: "Kahramanmaraş, Türkiye",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/kahramanmarasturkiyegesturk-1.png",
+    images: [
+      "/images/kahramanmarasturkiyegesturk-1.png",
+      "/images/kahramanmarasturkiyegesturk-2.png",
+      "/images/kahramanmarasturkiyegesturk-3.png",
+      "/images/kahramanmarasturkiyegesturk-4.png",
+      "/images/kahramanmarasturkiyegesturk-5.png",
+    ],
+  },
+  {
+    id: "ges-darende",
+    title: "GES Darende",
+    category: "enerji",
+    location: "Malatya, Türkiye",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/malatyaturkiyegesdarende-1.png",
+    images: [
+      "/images/malatyaturkiyegesdarende-1.png",
+      "/images/malatyaturkiyegesdarende-2.png",
+    ],
+  },
+  {
+    id: "ges-arapgir",
+    title: "GES Arapgir",
+    category: "enerji",
+    location: "Malatya, Türkiye",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/malatyaturkiyegesarapgir-1.png",
+    images: [
+      "/images/malatyaturkiyegesarapgir-1.png",
+      "/images/malatyaturkiyegesarapgir-2.png",
+    ],
+  },
+  {
+    id: "gemi-otel",
+    title: "5 Yıldızlı Gemi Temalı Otel",
+    category: "insaat",
+    location: "Awaza, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/awazaturkmenistan5yildizligemitatilkoyu-1.png",
+    images: [
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-1.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-2.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-3.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-4.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-5.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-6.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-7.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-8.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-9.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-10.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-11.png",
+    ],
+  },
+  {
+    id: "kultur-turizm-seyilgahi",
+    title: "Kültür ve Turizm Seyilgahı",
+    category: "insaat",
+    location: "Awaza, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/awazaturkmenistankulturveturizmseyilgahı-1.png",
+    images: [
+      "/images/awazaturkmenistankulturveturizmseyilgahı-1.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-2.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-3.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-4.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-5.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-6.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-7.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-8.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-9.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-10.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-11.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-12.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-13.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-14.png",
+    ],
+  },
+  {
+    id: "askabat-tatil-koyu",
+    title: "Aşkabat Tatil Köyü",
+    category: "insaat",
+    location: "Awaza, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/awazaturkmenistanaskabattatilkoyu-1.png",
+    images: [
+      "/images/awazaturkmenistanaskabattatilkoyu-1.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-2.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-3.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-4.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-5.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-6.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-7.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-8.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-9.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-10.png",
+    ],
+  },
+  {
+    id: "otopark-266",
+    title: "266 Araç Kapasiteli Çok Katlı Otopark",
+    category: "insaat",
+    location: "Awaza, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/awazaturkmenistan266arac-1.png",
+    images: [
+      "/images/awazaturkmenistan266arac-1.png",
+      "/images/awazaturkmenistan266arac-2.png",
+      "/images/awazaturkmenistan266arac-3.png",
+      "/images/awazaturkmenistan266arac-4.png",
+      "/images/awazaturkmenistan266arac-5.png",
+      "/images/awazaturkmenistan266arac-6.png",
+    ],
+  },
+  {
+    id: "konut-5blok-180",
+    title: "5 Blok 180 Daire 20 Mağaza Konut Sitesi",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/askabatturkmenistan5blok180daire-1.png",
+    images: [
+      "/images/askabatturkmenistan5blok180daire-1.png",
+      "/images/askabatturkmenistan5blok180daire-2.png",
+      "/images/askabatturkmenistan5blok180daire-3.png",
+      "/images/askabatturkmenistan5blok180daire-4.png",
+      "/images/askabatturkmenistan5blok180daire-5.png",
+      "/images/askabatturkmenistan5blok180daire-6.png",
+    ],
+  },
+  {
+    // NOTE: filename says "120 daire"; brief pool listed "102 daire". Using
+    // the filename's number. VERIFY the true daire count.
+    id: "rezidans-12kat-120",
+    title: "12 Kat 120 Daire Rezidans",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/askabatturkmenistan12kat120daire-1.png",
+    images: [
+      "/images/askabatturkmenistan12kat120daire-1.png",
+      "/images/askabatturkmenistan12kat120daire-2.png",
+      "/images/askabatturkmenistan12kat120daire-3.png",
+      "/images/askabatturkmenistan12kat120daire-4.png",
+    ],
+  },
+  {
+    id: "rezidans-12kat-36",
+    title: "12 Kat 36 Daire Rezidans",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/askabatturkmenistan12kat36daire-1.png",
+    images: [
+      "/images/askabatturkmenistan12kat36daire-1.png",
+      "/images/askabatturkmenistan12kat36daire-2.png",
+      "/images/askabatturkmenistan12kat36daire-3.png",
+    ],
+  },
+  {
+    // Merged: base "2blok72daire" set + the "2-" prefixed batch of the same
+    // building (identical core name). See report.
+    id: "konut-2blok-72",
+    title: "2 Blok Kat 72 Daire Konut",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/askabatturkmenistan2blok72daire-1.png",
+    images: [
+      "/images/askabatturkmenistan2blok72daire-1.png",
+      "/images/askabatturkmenistan2blok72daire-2.png",
+      "/images/askabatturkmenistan2blok72daire-3.png",
+      "/images/askabatturkmenistan2blok72daire-4.png",
+      "/images/2-askabatturkmenistan2blok72daire-1.png",
+      "/images/2-askabatturkmenistan2blok72daire-2.png",
+      "/images/2-askabatturkmenistan2blok72daire-3.png",
+    ],
+  },
+  {
+    id: "konut-4kat-40",
+    title: "4 Kat 40 Daire Konut",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/askabatturkmenistan4kat40daire-1.png",
+    images: [
+      "/images/askabatturkmenistan4kat40daire-1.png",
+      "/images/askabatturkmenistan4kat40daire-2.png",
+      "/images/askabatturkmenistan4kat40daire-3.png",
+      "/images/askabatturkmenistan4kat40daire-4.png",
+    ],
+  },
+  {
+    id: "konut-4kat-36",
+    title: "4 Kat 36 Daire Konut",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/askabatturkmenistan4kat36daire-1.png",
+    images: [
+      "/images/askabatturkmenistan4kat36daire-1.png",
+      "/images/askabatturkmenistan4kat36daire-2.png",
+    ],
+  },
+  {
+    // Weak signal: filename is only "2blok" (no kat/daire). Title left as
+    // TODO on purpose — by elimination it is likely the pool's
+    // "2 Blok 4 Kat 36 Daire Konut", but NOT confirmed. VERIFY.
+    id: "konut-2blok",
+    title: "TODO_TITLE",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/askabatturkmenistan2blok-1.png",
+    images: [
+      "/images/askabatturkmenistan2blok-1.png",
+      "/images/askabatturkmenistan2blok-2.png",
+      "/images/askabatturkmenistan2blok-3.png",
+    ],
+  },
+];
+
+/* ============================================================
+   Company logos (#sirketler — used in a LATER prompt, not rendered now).
+   Kept separate from PROJECTS. Files carry .png ext but are JPEG bytes.
+   ============================================================ */
+export const companyLogos: Record<string, string> = {
+  ekol: "/images/ekolmuhendislik.png",
+  "3cenerji": "/images/3cenerji.png",
+  fatges: "/images/fatGES.png",
+  ariges: "/images/ariGES.png",
+  singes: "/images/sinGES.png",
+  nezges: "/images/nezGES.png",
+  cemges: "/images/cemGES.png",
+  cenges: "/images/cenGES.png",
+  cerges: "/images/cerGES.png",
+  // Extra brand logo present in assets but NOT in the expected list — likely a
+  // subsidiary ("Derin Yapı Enerji"). VERIFY before use.
+  derinyapienerji: "/images/derinyapienerji.png",
+  // NOTE: "denizyatirim" logo was expected but NO matching file exists yet.
+};
