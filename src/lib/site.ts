@@ -223,10 +223,9 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    // NOTE: filename says "120 daire"; brief pool listed "102 daire". Using
-    // the filename's number. VERIFY the true daire count.
-    id: "rezidans-12kat-120",
-    title: "12 Kat 120 Daire Rezidans",
+    // Files are named "12kat120daire" but the confirmed count is 102.
+    id: "rezidans-12kat-102",
+    title: "12 Kat 102 Daire Rezidans",
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
@@ -252,10 +251,10 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    // Merged: base "2blok72daire" set + the "2-" prefixed batch of the same
-    // building (identical core name). See report.
-    id: "konut-2blok-72",
-    title: "2 Blok Kat 72 Daire Konut",
+    // Two DISTINCT projects share the "72daire" name; the "2-" prefix is a
+    // deliberate second project (confirmed). Base group = "Kat 72 Daire".
+    id: "konut-kat72",
+    title: "Kat 72 Daire Konut",
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
@@ -265,6 +264,17 @@ export const PROJECTS: Project[] = [
       "/images/askabatturkmenistan2blok72daire-2.png",
       "/images/askabatturkmenistan2blok72daire-3.png",
       "/images/askabatturkmenistan2blok72daire-4.png",
+    ],
+  },
+  {
+    // The "2-" prefixed group = the separate "2 Blok Kat 72 Daire" project.
+    id: "konut-2blok-72",
+    title: "2 Blok Kat 72 Daire Konut",
+    category: "insaat",
+    location: "Aşkabat, Türkmenistan",
+    description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
+    cover: "/images/2-askabatturkmenistan2blok72daire-1.png",
+    images: [
       "/images/2-askabatturkmenistan2blok72daire-1.png",
       "/images/2-askabatturkmenistan2blok72daire-2.png",
       "/images/2-askabatturkmenistan2blok72daire-3.png",
@@ -297,11 +307,9 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    // Weak signal: filename is only "2blok" (no kat/daire). Title left as
-    // TODO on purpose — by elimination it is likely the pool's
-    // "2 Blok 4 Kat 36 Daire Konut", but NOT confirmed. VERIFY.
-    id: "konut-2blok",
-    title: "TODO_TITLE",
+    // Confirmed by Cali: "2 Blok 4 Kat 36 Daire Konut".
+    id: "konut-2blok-4kat-36",
+    title: "2 Blok 4 Kat 36 Daire Konut",
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
@@ -316,20 +324,21 @@ export const PROJECTS: Project[] = [
 
 /* ============================================================
    Company logos (#sirketler — used in a LATER prompt, not rendered now).
-   Kept separate from PROJECTS. Files carry .png ext but are JPEG bytes.
+   Kept separate from PROJECTS. Confirmed ordered list of 10 (Cali).
+   `name` display labels finalize in the #sirketler step. Files carry a .png
+   ext but are JPEG bytes (harmless).
    ============================================================ */
-export const companyLogos: Record<string, string> = {
-  ekol: "/images/ekolmuhendislik.png",
-  "3cenerji": "/images/3cenerji.png",
-  fatges: "/images/fatGES.png",
-  ariges: "/images/ariGES.png",
-  singes: "/images/sinGES.png",
-  nezges: "/images/nezGES.png",
-  cemges: "/images/cemGES.png",
-  cenges: "/images/cenGES.png",
-  cerges: "/images/cerGES.png",
-  // Extra brand logo present in assets but NOT in the expected list — likely a
-  // subsidiary ("Derin Yapı Enerji"). VERIFY before use.
-  derinyapienerji: "/images/derinyapienerji.png",
-  // NOTE: "denizyatirim" logo was expected but NO matching file exists yet.
-};
+export type CompanyLogo = { key: string; name: string; logo: string };
+
+export const companyLogos: CompanyLogo[] = [
+  { key: "ekol", name: "EKOL", logo: "/images/ekolmuhendislik.png" },
+  { key: "3cenerji", name: "3C Enerji", logo: "/images/3cenerji.png" },
+  { key: "derinyapienerji", name: "Derin Yapı Enerji", logo: "/images/derinyapienerji.png" },
+  { key: "fatges", name: "fatGES", logo: "/images/fatGES.png" },
+  { key: "ariges", name: "arıGES", logo: "/images/ariGES.png" },
+  { key: "singes", name: "sinGES", logo: "/images/sinGES.png" },
+  { key: "nezges", name: "nezGES", logo: "/images/nezGES.png" },
+  { key: "cemges", name: "cemGES", logo: "/images/cemGES.png" },
+  { key: "cenges", name: "cenGES", logo: "/images/cenGES.png" },
+  { key: "cerges", name: "cerGES", logo: "/images/cerGES.png" },
+];
