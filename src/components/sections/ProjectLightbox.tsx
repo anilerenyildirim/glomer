@@ -157,9 +157,9 @@ export function ProjectLightbox({
         exit={{ opacity: 0 }}
         transition={{ duration: reduced ? 0 : 0.3 }}
       >
-        {/* Backdrop */}
+        {/* Backdrop — light blur to keep the open animation at 60fps. */}
         <div
-          className="absolute inset-0 bg-black/70 backdrop-blur-md"
+          className="absolute inset-0 bg-black/70 backdrop-blur-sm"
           onClick={onClose}
           aria-hidden
         />
@@ -171,10 +171,10 @@ export function ProjectLightbox({
           aria-modal="true"
           aria-label={displayTitle}
           tabIndex={-1}
-          className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-surface shadow-2xl outline-none lg:grid lg:h-[80vh] lg:grid-cols-[1.7fr_1fr]"
-          initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+          className="relative z-10 flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg bg-surface shadow-2xl outline-none will-change-[transform,opacity] lg:grid lg:h-[80vh] lg:grid-cols-[1.7fr_1fr]"
+          initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
           animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-          exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
           transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
         >
           {/* --- Slider --- */}

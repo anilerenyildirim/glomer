@@ -53,7 +53,7 @@ export function Hakkimizda() {
 
         <Reveal delay={0.1}>
           <ImageSlot
-            src="/images/about.jpg"
+            src="/images/about.webp"
             ratio="4 / 3"
             tone="emerald"
             note="Grup / kurumsal görsel"

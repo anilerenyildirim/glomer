@@ -69,8 +69,8 @@ export function sectionHref(sectionId: keyof typeof SECTION_IDS): string {
    signal, title is "TODO_TITLE" (NOT invented). Descriptions are
    "TODO_DESCRIPTION" placeholders for Cali to fill.
 
-   Note: image files carry a .png extension but are JPEG bytes —
-   harmless (browsers sniff content).
+   Note: project photos are WebP (converted via scripts/convert-images.mjs).
+   Company logos remain PNG (see companyLogos).
    ============================================================ */
 
 export type ProjectCategory = "insaat" | "enerji";
@@ -92,13 +92,13 @@ export const PROJECTS: Project[] = [
     category: "enerji",
     location: "Kahramanmaraş, Türkiye",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/kahramanmarasturkiyegesturk-1.png",
+    cover: "/images/kahramanmarasturkiyegesturk-1.webp",
     images: [
-      "/images/kahramanmarasturkiyegesturk-1.png",
-      "/images/kahramanmarasturkiyegesturk-2.png",
-      "/images/kahramanmarasturkiyegesturk-3.png",
-      "/images/kahramanmarasturkiyegesturk-4.png",
-      "/images/kahramanmarasturkiyegesturk-5.png",
+      "/images/kahramanmarasturkiyegesturk-1.webp",
+      "/images/kahramanmarasturkiyegesturk-2.webp",
+      "/images/kahramanmarasturkiyegesturk-3.webp",
+      "/images/kahramanmarasturkiyegesturk-4.webp",
+      "/images/kahramanmarasturkiyegesturk-5.webp",
     ],
   },
   {
@@ -107,10 +107,10 @@ export const PROJECTS: Project[] = [
     category: "enerji",
     location: "Malatya, Türkiye",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/malatyaturkiyegesdarende-1.png",
+    cover: "/images/malatyaturkiyegesdarende-1.webp",
     images: [
-      "/images/malatyaturkiyegesdarende-1.png",
-      "/images/malatyaturkiyegesdarende-2.png",
+      "/images/malatyaturkiyegesdarende-1.webp",
+      "/images/malatyaturkiyegesdarende-2.webp",
     ],
   },
   {
@@ -119,10 +119,10 @@ export const PROJECTS: Project[] = [
     category: "enerji",
     location: "Malatya, Türkiye",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/malatyaturkiyegesarapgir-1.png",
+    cover: "/images/malatyaturkiyegesarapgir-1.webp",
     images: [
-      "/images/malatyaturkiyegesarapgir-1.png",
-      "/images/malatyaturkiyegesarapgir-2.png",
+      "/images/malatyaturkiyegesarapgir-1.webp",
+      "/images/malatyaturkiyegesarapgir-2.webp",
     ],
   },
   {
@@ -131,19 +131,19 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Awaza, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/awazaturkmenistan5yildizligemitatilkoyu-1.png",
+    cover: "/images/awazaturkmenistan5yildizligemitatilkoyu-1.webp",
     images: [
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-1.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-2.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-3.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-4.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-5.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-6.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-7.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-8.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-9.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-10.png",
-      "/images/awazaturkmenistan5yildizligemitatilkoyu-11.png",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-1.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-2.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-3.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-4.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-5.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-6.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-7.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-8.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-9.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-10.webp",
+      "/images/awazaturkmenistan5yildizligemitatilkoyu-11.webp",
     ],
   },
   {
@@ -152,22 +152,22 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Awaza, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/awazaturkmenistankulturveturizmseyilgahı-1.png",
+    cover: "/images/awazaturkmenistankulturveturizmseyilgahı-1.webp",
     images: [
-      "/images/awazaturkmenistankulturveturizmseyilgahı-1.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-2.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-3.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-4.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-5.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-6.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-7.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-8.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-9.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-10.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-11.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-12.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-13.png",
-      "/images/awazaturkmenistankulturveturizmseyilgahı-14.png",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-1.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-2.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-3.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-4.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-5.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-6.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-7.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-8.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-9.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-10.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-11.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-12.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-13.webp",
+      "/images/awazaturkmenistankulturveturizmseyilgahı-14.webp",
     ],
   },
   {
@@ -176,18 +176,18 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Awaza, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/awazaturkmenistanaskabattatilkoyu-1.png",
+    cover: "/images/awazaturkmenistanaskabattatilkoyu-1.webp",
     images: [
-      "/images/awazaturkmenistanaskabattatilkoyu-1.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-2.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-3.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-4.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-5.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-6.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-7.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-8.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-9.png",
-      "/images/awazaturkmenistanaskabattatilkoyu-10.png",
+      "/images/awazaturkmenistanaskabattatilkoyu-1.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-2.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-3.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-4.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-5.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-6.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-7.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-8.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-9.webp",
+      "/images/awazaturkmenistanaskabattatilkoyu-10.webp",
     ],
   },
   {
@@ -196,14 +196,14 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Awaza, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/awazaturkmenistan266arac-1.png",
+    cover: "/images/awazaturkmenistan266arac-1.webp",
     images: [
-      "/images/awazaturkmenistan266arac-1.png",
-      "/images/awazaturkmenistan266arac-2.png",
-      "/images/awazaturkmenistan266arac-3.png",
-      "/images/awazaturkmenistan266arac-4.png",
-      "/images/awazaturkmenistan266arac-5.png",
-      "/images/awazaturkmenistan266arac-6.png",
+      "/images/awazaturkmenistan266arac-1.webp",
+      "/images/awazaturkmenistan266arac-2.webp",
+      "/images/awazaturkmenistan266arac-3.webp",
+      "/images/awazaturkmenistan266arac-4.webp",
+      "/images/awazaturkmenistan266arac-5.webp",
+      "/images/awazaturkmenistan266arac-6.webp",
     ],
   },
   {
@@ -212,14 +212,14 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/askabatturkmenistan5blok180daire-1.png",
+    cover: "/images/askabatturkmenistan5blok180daire-1.webp",
     images: [
-      "/images/askabatturkmenistan5blok180daire-1.png",
-      "/images/askabatturkmenistan5blok180daire-2.png",
-      "/images/askabatturkmenistan5blok180daire-3.png",
-      "/images/askabatturkmenistan5blok180daire-4.png",
-      "/images/askabatturkmenistan5blok180daire-5.png",
-      "/images/askabatturkmenistan5blok180daire-6.png",
+      "/images/askabatturkmenistan5blok180daire-1.webp",
+      "/images/askabatturkmenistan5blok180daire-2.webp",
+      "/images/askabatturkmenistan5blok180daire-3.webp",
+      "/images/askabatturkmenistan5blok180daire-4.webp",
+      "/images/askabatturkmenistan5blok180daire-5.webp",
+      "/images/askabatturkmenistan5blok180daire-6.webp",
     ],
   },
   {
@@ -229,12 +229,12 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/askabatturkmenistan12kat120daire-1.png",
+    cover: "/images/askabatturkmenistan12kat120daire-1.webp",
     images: [
-      "/images/askabatturkmenistan12kat120daire-1.png",
-      "/images/askabatturkmenistan12kat120daire-2.png",
-      "/images/askabatturkmenistan12kat120daire-3.png",
-      "/images/askabatturkmenistan12kat120daire-4.png",
+      "/images/askabatturkmenistan12kat120daire-1.webp",
+      "/images/askabatturkmenistan12kat120daire-2.webp",
+      "/images/askabatturkmenistan12kat120daire-3.webp",
+      "/images/askabatturkmenistan12kat120daire-4.webp",
     ],
   },
   {
@@ -243,11 +243,11 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/askabatturkmenistan12kat36daire-1.png",
+    cover: "/images/askabatturkmenistan12kat36daire-1.webp",
     images: [
-      "/images/askabatturkmenistan12kat36daire-1.png",
-      "/images/askabatturkmenistan12kat36daire-2.png",
-      "/images/askabatturkmenistan12kat36daire-3.png",
+      "/images/askabatturkmenistan12kat36daire-1.webp",
+      "/images/askabatturkmenistan12kat36daire-2.webp",
+      "/images/askabatturkmenistan12kat36daire-3.webp",
     ],
   },
   {
@@ -258,12 +258,12 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/askabatturkmenistan2blok72daire-1.png",
+    cover: "/images/askabatturkmenistan2blok72daire-1.webp",
     images: [
-      "/images/askabatturkmenistan2blok72daire-1.png",
-      "/images/askabatturkmenistan2blok72daire-2.png",
-      "/images/askabatturkmenistan2blok72daire-3.png",
-      "/images/askabatturkmenistan2blok72daire-4.png",
+      "/images/askabatturkmenistan2blok72daire-1.webp",
+      "/images/askabatturkmenistan2blok72daire-2.webp",
+      "/images/askabatturkmenistan2blok72daire-3.webp",
+      "/images/askabatturkmenistan2blok72daire-4.webp",
     ],
   },
   {
@@ -273,11 +273,11 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/2-askabatturkmenistan2blok72daire-1.png",
+    cover: "/images/2-askabatturkmenistan2blok72daire-1.webp",
     images: [
-      "/images/2-askabatturkmenistan2blok72daire-1.png",
-      "/images/2-askabatturkmenistan2blok72daire-2.png",
-      "/images/2-askabatturkmenistan2blok72daire-3.png",
+      "/images/2-askabatturkmenistan2blok72daire-1.webp",
+      "/images/2-askabatturkmenistan2blok72daire-2.webp",
+      "/images/2-askabatturkmenistan2blok72daire-3.webp",
     ],
   },
   {
@@ -286,12 +286,12 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/askabatturkmenistan4kat40daire-1.png",
+    cover: "/images/askabatturkmenistan4kat40daire-1.webp",
     images: [
-      "/images/askabatturkmenistan4kat40daire-1.png",
-      "/images/askabatturkmenistan4kat40daire-2.png",
-      "/images/askabatturkmenistan4kat40daire-3.png",
-      "/images/askabatturkmenistan4kat40daire-4.png",
+      "/images/askabatturkmenistan4kat40daire-1.webp",
+      "/images/askabatturkmenistan4kat40daire-2.webp",
+      "/images/askabatturkmenistan4kat40daire-3.webp",
+      "/images/askabatturkmenistan4kat40daire-4.webp",
     ],
   },
   {
@@ -300,10 +300,10 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/askabatturkmenistan4kat36daire-1.png",
+    cover: "/images/askabatturkmenistan4kat36daire-1.webp",
     images: [
-      "/images/askabatturkmenistan4kat36daire-1.png",
-      "/images/askabatturkmenistan4kat36daire-2.png",
+      "/images/askabatturkmenistan4kat36daire-1.webp",
+      "/images/askabatturkmenistan4kat36daire-2.webp",
     ],
   },
   {
@@ -313,11 +313,11 @@ export const PROJECTS: Project[] = [
     category: "insaat",
     location: "Aşkabat, Türkmenistan",
     description: "TODO_DESCRIPTION", // TODO: kısa açıklama (Cali dolduracak)
-    cover: "/images/askabatturkmenistan2blok-1.png",
+    cover: "/images/askabatturkmenistan2blok-1.webp",
     images: [
-      "/images/askabatturkmenistan2blok-1.png",
-      "/images/askabatturkmenistan2blok-2.png",
-      "/images/askabatturkmenistan2blok-3.png",
+      "/images/askabatturkmenistan2blok-1.webp",
+      "/images/askabatturkmenistan2blok-2.webp",
+      "/images/askabatturkmenistan2blok-3.webp",
     ],
   },
 ];

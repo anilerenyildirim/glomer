@@ -124,6 +124,10 @@ export function Iletisim() {
           onSubmit={handleSubmit}
           className="rounded-lg border border-hairline bg-bg-light p-6 sm:p-8"
         >
+          <h3 className="mb-6 font-serif text-2xl font-semibold text-ink">
+            İletişim Formu
+          </h3>
+
           {/* Honeypot — hidden from users, catches bots (Web3Forms). */}
           <input
             type="checkbox"
