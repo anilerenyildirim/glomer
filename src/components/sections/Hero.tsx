@@ -3,73 +3,69 @@
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import BlurText from "@/components/BlurText";
 import { SectionLink } from "@/components/ui/SectionLink";
 import { SECTION_IDS, SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-// Two faces of the group. Energy is the base layer (fully visible); the
-// construction layer is clipped and revealed from the divider rightward.
+// Two faces of the group. Energy is the base layer; construction is revealed
+// via clip-path. On mobile they crossfade instead.
 const ENERGY_IMG = "/images/kahramanmarasturkiyegesturk-1.webp";
-const CONSTRUCTION_IMG = "/images/awazaturkmenistan266arac-6kaliteli.webp";
+const CONSTRUCTION_IMG = "/images/awazaturkmenistan5yildizligemitatilkoyu-1.webp";
 
-const REST = 55; // resting split position (%) — both faces visible
+const REST = 55; // resting split position (%)
 const EASE_OUT = (t: number) => 1 - Math.pow(1 - t, 3);
+
+type Mode = "split" | "crossfade" | "static";
 
 export function Hero() {
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const [mode, setMode] = useState<Mode>("split");
 
-  // Pointer-driven split with smoothed (lerped) follow. Writes a single CSS
-  // var (--p) that drives BOTH the clip-path and the divider position, so they
-  // stay perfectly in sync. No React state per frame.
+  // Decide interaction mode once (deferred so we don't setState in the effect
+  // body synchronously). Desktop fine-pointer = split; touch = crossfade;
+  // reduced-motion = static single image.
   useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      if (reduced) {
+        setMode("static");
+        return;
+      }
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      setMode(coarse ? "crossfade" : "split");
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [reduced]);
+
+  // Split mode: pointer X drives --p with a smoothed (lerped) follow. A single
+  // CSS var drives BOTH the clip-path and the divider so they stay in sync.
+  // Intuitive direction: moving toward a side grows THAT side's image.
+  useEffect(() => {
+    if (mode !== "split") return;
     const section = sectionRef.current;
     if (!section) return;
-
-    const write = (p: number) => {
-      section.style.setProperty("--p", `${p}%`);
-    };
-
-    // Reduced motion / SSR fallback already sets 55%; nothing to animate.
-    if (reduced) {
-      write(REST);
-      return;
-    }
-
-    const coarse =
-      typeof window !== "undefined" &&
-      window.matchMedia("(pointer: coarse)").matches;
 
     let cur = REST;
     let target = REST;
     let raf = 0;
-    let startT = 0;
 
     const onMove = (e: PointerEvent) => {
       const rect = section.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      target = Math.max(0, Math.min(1, x)) * 100;
+      target = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * 100;
     };
     const onLeave = () => {
       target = REST;
     };
 
-    if (!coarse) {
-      section.addEventListener("pointermove", onMove);
-      section.addEventListener("pointerleave", onLeave);
-    }
+    section.addEventListener("pointermove", onMove);
+    section.addEventListener("pointerleave", onLeave);
 
-    const loop = (t: number) => {
-      if (!startT) startT = t;
-      if (coarse) {
-        // Touch: no pointer — gentle infinite sweep so it feels alive.
-        const elapsed = (t - startT) / 1000;
-        target = REST + 5 * Math.sin(elapsed * 0.6);
-      }
+    const loop = () => {
       cur += (target - cur) * 0.12; // smooth follow, never snaps
-      write(Math.max(0, Math.min(100, cur)));
+      section.style.setProperty("--p", `${Math.max(0, Math.min(100, cur))}%`);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -79,17 +75,19 @@ export function Hero() {
       section.removeEventListener("pointermove", onMove);
       section.removeEventListener("pointerleave", onLeave);
     };
-  }, [reduced]);
+  }, [mode]);
+
+  const showConstruction = mode !== "static";
 
   return (
     <section
       ref={sectionRef}
       id={SECTION_IDS.hero}
       style={{ "--p": `${REST}%` } as CSSProperties}
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-bg-dark text-on-dark"
+      className="relative isolate flex min-h-[100dvh] items-center justify-center overflow-hidden bg-bg-dark text-on-dark"
     >
-      {/* Base layer — ENERGY (left of the divider) */}
-      <div className="absolute inset-0 -z-20">
+      {/* Base layer — ENERGY */}
+      <div className={cn("absolute inset-0 -z-20", mode === "crossfade" && "hero-kenburns")}>
         <Image
           src={ENERGY_IMG}
           alt="Glomer — güneş enerji santrali (GES Türk, Kahramanmaraş)"
@@ -100,20 +98,31 @@ export function Hero() {
         />
       </div>
 
-      {/* Top layer — CONSTRUCTION, revealed right of the divider via clip-path */}
-      <div
-        className="absolute inset-0 -z-10"
-        style={{ clipPath: "inset(0 0 0 var(--p))" }}
-      >
-        <Image
-          src={CONSTRUCTION_IMG}
-          alt="Glomer — inşaat projesi (Awaza, Türkmenistan)"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
+      {/* Top layer — CONSTRUCTION.
+          split: clip so it fills [0, --p] and grows toward the cursor.
+          crossfade: opacity loop + Ken Burns. */}
+      {showConstruction && (
+        <div
+          className={cn(
+            "absolute inset-0 -z-10",
+            mode === "crossfade" && "hero-crossfade-top hero-kenburns",
+          )}
+          style={
+            mode === "split"
+              ? { clipPath: "inset(0 calc(100% - var(--p)) 0 0)" }
+              : undefined
+          }
+        >
+          <Image
+            src={CONSTRUCTION_IMG}
+            alt="Glomer — 5 yıldızlı gemi temalı otel (Awaza, Türkmenistan)"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      )}
 
       {/* Central scrim for legibility over both images */}
       <div
@@ -125,19 +134,20 @@ export function Hero() {
         }}
       />
 
-      {/* Divider line at --p (emerald, soft glow). Driven by the same --p var
-          as the clip-path so the two never desync. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-0 bottom-0 z-0 w-[2px] -translate-x-1/2 bg-emerald-bright"
-        style={{
-          left: "var(--p)",
-          boxShadow: "0 0 12px 1px rgba(46,204,143,0.6)",
-        }}
-      />
+      {/* Divider line (split only), tracks the same --p var */}
+      {mode === "split" && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-0 bottom-0 z-0 w-[2px] -translate-x-1/2 bg-emerald-bright"
+          style={{
+            left: "var(--p)",
+            boxShadow: "0 0 12px 1px rgba(46,204,143,0.6)",
+          }}
+        />
+      )}
 
       {/* Centered content */}
-      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 text-center">
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center px-6 text-center">
         <Entrance reduced={reduced} delay={0}>
           <p className="text-sm font-medium uppercase tracking-[0.25em] text-emerald-bright">
             {SITE.foundedYear}&apos;den bu yana
@@ -147,7 +157,7 @@ export function Hero() {
         {/* H1 — BlurText reveal (once). Semantic h1 kept for a11y. */}
         <div className="mt-5">
           {reduced ? (
-            <h1 className="text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
+            <h1 className="text-[clamp(2.25rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-tight">
               {SITE.tagline}
             </h1>
           ) : (
@@ -160,7 +170,7 @@ export function Hero() {
                   delay={70}
                   stepDuration={0.3}
                   easing={EASE_OUT}
-                  className="justify-center text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
+                  className="justify-center text-[clamp(2.25rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-tight"
                 />
               </div>
             </>
@@ -168,14 +178,14 @@ export function Hero() {
         </div>
 
         <Entrance reduced={reduced} delay={0.5}>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-on-dark-muted">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-on-dark-muted sm:text-lg">
             İnşaat ve yenilenebilir enerjide kökleri {SITE.foundedYear}&apos;e
             uzanan bir şirketler grubu.
           </p>
         </Entrance>
 
         <Entrance reduced={reduced} delay={0.65}>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-10 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
             <SectionLink
               sectionId="projects"
               className="inline-flex h-12 items-center justify-center rounded-md bg-emerald px-7 text-sm font-medium text-white transition-colors hover:bg-emerald-bright"
@@ -208,6 +218,7 @@ function Entrance({
   if (reduced) return <>{children}</>;
   return (
     <motion.div
+      className="w-full"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}

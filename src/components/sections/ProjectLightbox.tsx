@@ -246,9 +246,9 @@ export function ProjectLightbox({
               </>
             )}
 
-            {/* Dots */}
+            {/* Dots — small visual, larger touch area (grid inputs stay tappable) */}
             {count > 1 && (
-              <div className="absolute inset-x-0 bottom-3 z-20 flex flex-wrap items-center justify-center gap-2 px-4">
+              <div className="absolute inset-x-0 bottom-1 z-20 flex flex-wrap items-center justify-center gap-0.5 px-4">
                 {images.map((_, i) => (
                   <button
                     key={i}
@@ -259,20 +259,24 @@ export function ProjectLightbox({
                       goTo(i, i > index ? 1 : -1);
                       scheduleResume();
                     }}
-                    className={cn(
-                      "h-2 rounded-full transition-all",
-                      i === index
-                        ? "w-6 bg-emerald-bright"
-                        : "w-2 bg-white/40 hover:bg-white/70",
-                    )}
-                  />
+                    className="flex h-9 items-center justify-center px-1"
+                  >
+                    <span
+                      className={cn(
+                        "h-2 rounded-full transition-all",
+                        i === index
+                          ? "w-6 bg-emerald-bright"
+                          : "w-2 bg-white/40 hover:bg-white/70",
+                      )}
+                    />
+                  </button>
                 ))}
               </div>
             )}
           </div>
 
           {/* --- Persistent description panel --- */}
-          <div className="flex flex-col gap-4 overflow-y-auto p-6 sm:p-8">
+          <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6 sm:p-8 lg:flex-none">
             <span className="inline-flex w-fit items-center rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
               {CATEGORY_LABEL[project.category]}
             </span>
@@ -299,7 +303,7 @@ export function ProjectLightbox({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="absolute right-3 top-3 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition-colors hover:bg-black/60"
+            className="absolute right-3 top-3 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition-colors hover:bg-black/60"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
               <path
@@ -329,7 +333,7 @@ function SliderArrow({
       onClick={onClick}
       aria-label={side === "left" ? "Önceki görsel" : "Sonraki görsel"}
       className={cn(
-        "absolute top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition-colors hover:bg-black/60",
+        "absolute top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition-colors hover:bg-black/60",
         side === "left" ? "left-3" : "right-3",
       )}
     >

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLenis } from "lenis/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -149,24 +150,33 @@ export function SiteNav() {
       </nav>
 
       {/* Mobile panel */}
-      {menuOpen && (
-        <div className="border-t border-hairline bg-surface md:hidden">
-          <ul className="container-page flex flex-col gap-1 py-4">
-            {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <NavLink
-                  link={link}
-                  onNavigate={() => setMenuOpen(false)}
-                  className={cn(
-                    "block rounded-md px-2 py-3 text-base text-ink transition-colors hover:bg-accent",
-                    link.href && "font-medium text-emerald",
-                  )}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="mobile-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-hairline bg-surface md:hidden"
+          >
+            <ul className="container-page flex flex-col gap-1 py-4">
+              {NAV_LINKS.map((link) => (
+                <li key={link.label}>
+                  <NavLink
+                    link={link}
+                    onNavigate={() => setMenuOpen(false)}
+                    className={cn(
+                      "block rounded-md px-2 py-3.5 text-base text-ink transition-colors hover:bg-accent",
+                      link.href && "font-medium text-emerald",
+                    )}
+                  />
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

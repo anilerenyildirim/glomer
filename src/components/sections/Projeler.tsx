@@ -65,7 +65,7 @@ export function Projeler() {
                 aria-selected={active === f.value}
                 onClick={() => setActive(f.value)}
                 className={cn(
-                  "rounded-md border px-4 py-2 text-sm font-medium transition-colors",
+                  "inline-flex min-h-11 items-center rounded-md border px-4 py-2 text-sm font-medium transition-colors",
                   active === f.value
                     ? "border-emerald bg-emerald text-white"
                     : "border-hairline text-secondary-ink hover:border-emerald hover:text-emerald",
