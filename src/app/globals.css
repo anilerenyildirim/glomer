@@ -1,26 +1,280 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   GLOMER — Design Tokens
+   Hybrid palette: dark hero → light content → dark footer.
+   Starting values; to be refined after the first visual review.
+
+   Structure: raw brand tokens live as CSS custom properties in
+   :root; shadcn's semantic tokens (--background, --primary, …)
+   are re-pointed at those brand values so shadcn/Base-UI
+   components inherit the brand automatically. @theme only
+   aliases variables into Tailwind utilities.
+   ============================================================ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- Dark ground (hero + footer) --- */
+  --bg-dark: #0a0e0d; /* greenish graphite-black */
+  --text-on-dark: #f2f5f3;
+  --text-on-dark-muted: #9db0a8;
+
+  /* --- Light ground (content sections) --- */
+  --bg-light: #f7f8f6; /* warm bone / off-white */
+  --surface: #ffffff; /* cards */
+  --text-ink: #111815; /* green-black ink */
+  --text-secondary: #4a5551;
+
+  /* --- Brand accents --- */
+  --emerald: #0b6e4f; /* primary — nature + energy */
+  --emerald-bright: #2ecc8f; /* highlights, hover, active */
+  --gold: #c9a96a; /* premium accent — used sparingly */
+  --emerald-tint: #e6f2ec; /* pale emerald wash for accents */
+
+  /* --- Hairlines / borders --- */
+  --border-on-light: rgba(17, 24, 21, 0.08);
+  --border-on-dark: rgba(242, 245, 243, 0.12);
+
+  /* --- Typography stacks (font vars injected by next/font) --- */
+  --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman",
+    serif;
+
+  /* --- Motion tokens (see animation philosophy in README) --- */
+  --dur-fast: 250ms;
+  --dur-base: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---------- shadcn / Base-UI semantic tokens ---------- */
+  /* Re-pointed at the brand palette. */
+  --radius: 0.75rem;
+
+  --background: var(--bg-light);
+  --foreground: var(--text-ink);
+  --card: var(--surface);
+  --card-foreground: var(--text-ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--text-ink);
+  --primary: var(--emerald);
+  --primary-foreground: #ffffff;
+  --secondary: #eef1ee;
+  --secondary-foreground: var(--text-ink);
+  --muted: #eef1ee;
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--emerald-tint);
+  --accent-foreground: var(--emerald);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--border-on-light);
+  --input: var(--border-on-light);
+  --ring: var(--emerald-bright);
+
+  --chart-1: var(--emerald);
+  --chart-2: var(--emerald-bright);
+  --chart-3: var(--gold);
+  --chart-4: oklch(0.439 0 0);
+  --chart-5: oklch(0.269 0 0);
+
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text-ink);
+  --sidebar-primary: var(--emerald);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--emerald-tint);
+  --sidebar-accent-foreground: var(--emerald);
+  --sidebar-border: var(--border-on-light);
+  --sidebar-ring: var(--emerald-bright);
 }
 
+/* Dark surface tokens — used if a subtree opts in with class="dark".
+   The hero/footer style themselves explicitly, but this keeps any
+   shadcn component placed on a dark ground legible. */
+.dark {
+  --background: var(--bg-dark);
+  --foreground: var(--text-on-dark);
+  --card: #10201a;
+  --card-foreground: var(--text-on-dark);
+  --popover: #10201a;
+  --popover-foreground: var(--text-on-dark);
+  --primary: var(--emerald-bright);
+  --primary-foreground: var(--bg-dark);
+  --secondary: #17231f;
+  --secondary-foreground: var(--text-on-dark);
+  --muted: #17231f;
+  --muted-foreground: var(--text-on-dark-muted);
+  --accent: #17231f;
+  --accent-foreground: var(--text-on-dark);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--border-on-dark);
+  --input: rgba(242, 245, 243, 0.15);
+  --ring: var(--emerald-bright);
+
+  --sidebar: var(--bg-dark);
+  --sidebar-foreground: var(--text-on-dark);
+  --sidebar-primary: var(--emerald-bright);
+  --sidebar-primary-foreground: var(--bg-dark);
+  --sidebar-accent: #17231f;
+  --sidebar-accent-foreground: var(--text-on-dark);
+  --sidebar-border: var(--border-on-dark);
+  --sidebar-ring: var(--emerald-bright);
+}
+
+/* --- Map tokens onto Tailwind v4 utilities --- */
 @theme inline {
+  /* Brand colors → bg-emerald, text-ink, border-hairline, … */
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-light: var(--bg-light);
+  --color-surface: var(--surface);
+  --color-ink: var(--text-ink);
+  --color-secondary-ink: var(--text-secondary);
+  --color-on-dark: var(--text-on-dark);
+  --color-on-dark-muted: var(--text-on-dark-muted);
+  --color-emerald: var(--emerald);
+  --color-emerald-bright: var(--emerald-bright);
+  --color-gold: var(--gold);
+  --color-hairline: var(--border-on-light);
+  --color-hairline-dark: var(--border-on-dark);
+
+  /* shadcn semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Fonts → font-sans (body) / font-serif (display) */
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+
+  /* Radii → rounded-sm / rounded-md / rounded-lg */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /* Easing → ease-brand */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================
+   Base layer
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  /* Editorial headings: serif, tight tracking, large scale. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--emerald-bright);
+    color: var(--bg-dark);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--emerald-bright);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   Motion — reduced-motion guard (baseline).
+   When the user prefers reduced motion, every entrance / scroll
+   animation collapses to an instant state change. JS-driven
+   (Motion) animations are additionally disabled via
+   <MotionConfig reducedMotion="user"> in the layout.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+
+/* Generous, consistent section rhythm — "room to breathe". */
+.section-py {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+/* Standard content container. */
+.container-page {
+  width: 100%;
+  max-width: 80rem; /* 1280px */
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Lenis smooth scroll drives scrolling itself; disable native
+   smooth-scroll to avoid double easing when it is active. */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
