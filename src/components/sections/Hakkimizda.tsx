@@ -1,20 +1,22 @@
-import { ImageSlot } from "@/components/ui/ImageSlot";
+import Image from "next/image";
+
+import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 import { SECTION_IDS } from "@/lib/site";
 
 /**
- * #hakkimizda — about text + statistic counters.
+ * #hakkimizda — about text + statistic counters (count-up on scroll).
  *
- * SKELETON. Numbers below are the known-true figures; the counter animation
- * (count-up on reveal) is wired in a later prompt. Body copy is placeholder.
+ * Numbers are the known-true group figures. Body copy is still placeholder.
  */
 
 // Known-true group figures (see project brief). Do not invent others.
+// `year: true` renders without a thousands separator.
 const STATS = [
-  { value: "1988", label: "Kuruluş yılı" },
-  { value: "3", label: "Ana şirket" },
-  { value: "7", label: "Alt şirket" },
-  { value: "5", label: "İştirak" },
+  { value: 1988, label: "Kuruluş yılı" },
+  { value: 3, label: "Ana şirket" },
+  { value: 7, label: "Alt şirket" },
+  { value: 5, label: "İştirak" },
 ];
 
 export function Hakkimizda() {
@@ -39,11 +41,12 @@ export function Hakkimizda() {
               {STATS.map((s, i) => (
                 <Reveal key={s.label} delay={i * 0.07}>
                   <div>
-                    {/* TODO(next): animate count-up on first reveal. */}
                     <dt className="font-serif text-4xl font-semibold text-emerald">
-                      {s.value}
+                      <CountUp value={s.value} />
                     </dt>
-                    <dd className="mt-1 text-sm text-secondary-ink">{s.label}</dd>
+                    <dd className="mt-1 text-sm text-secondary-ink">
+                      {s.label}
+                    </dd>
                   </div>
                 </Reveal>
               ))}
@@ -52,12 +55,15 @@ export function Hakkimizda() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <ImageSlot
-            src="/images/about.webp"
-            ratio="4 / 3"
-            tone="emerald"
-            note="Grup / kurumsal görsel"
-          />
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-hairline shadow-sm">
+            <Image
+              src="/images/about.webp"
+              alt="Glomer — kurumsal görsel"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
         </Reveal>
       </div>
     </section>

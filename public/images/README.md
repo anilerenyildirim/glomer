@@ -12,14 +12,12 @@ slider'ına girer.
 sinGES, nezGES, cemGES, cenGES, cerGES. #sirketler bunları sonraki adımda
 kullanacak.
 
-## Bekleyen slot'lar
+## Hero (#hero) — imleçle inşaat↔enerji split
 
-| Dosya         | Durum                                                  |
-| ------------- | ------------------------------------------------------ |
-| `about.webp`  | Hazır (WebP). #hakkimizda şu an ImageSlot placeholder. |
-| `hero.jpg`    | Yok. #hero WebGL/aurora Prompt #3'te gelecek.          |
+- Enerji (taban katman): `kahramanmarasturkiyegesturk-1.webp`
+- İnşaat (üst/clip katman): `awazaturkmenistan266arac-6kaliteli.webp`
+  (önceki "stray" dosya — artık hero'da kullanılıyor).
 
-## Not — bağlanmamış (stray) dosya
-`awazaturkmenistan266arac-6kaliteli.webp` — 266 Araç Otopark projesinin
-"kaliteli" 6. görseli gibi görünüyor ama veri modelinde referansı yok.
-Wire etmek (266arac-6 yerine) ya da silmek Cali'nin kararı.
+## Hakkımızda (#hakkimizda)
+
+- `about.webp` — gerçek görsel olarak yerleşti (4:3, object-cover).
